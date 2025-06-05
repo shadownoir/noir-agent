@@ -1,0 +1,10 @@
+node_modules
+projects
+__pycache__
+uploads
+resources
+agent.log
+watchdog.log
+logs
+cache
+venv

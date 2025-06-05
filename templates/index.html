@@ -1,0 +1,22 @@
+{% include 'components/header.html' %}
+
+{% block content %}
+        <div class="hero">
+            <h1 class="animated-title">Your <span style="color: var(--accent-color);">development assistant</span> for enterprise solutions</h1>
+            <p class="hero-subtitle">From concept to code in minutes, powered by NoirAgent</p>
+        </div>
+        
+        <div class="card">
+            <form method="post">
+                <label for="user_input">Describe the application requirements:</label>
+                <textarea id="user_input" name="user_input" placeholder="Describe your application requirements in detail..."></textarea>
+                <input type="submit" value="Generate Application" class="button">
+            </form>
+        </div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/main.js"></script>
+{% endblock %}
+
+{% include 'components/footer.html' %}

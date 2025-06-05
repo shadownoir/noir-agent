@@ -1,0 +1,116 @@
+/* Tool Call Styling */
+.tool-call-response {
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    margin: 20px 0;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    background-color: #ffffff;
+    transition: var(--transition);
+    position: relative;
+}
+
+.tool-call-response:hover {
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-2px);
+}
+
+.tool-call-header {
+    background: linear-gradient(135deg, #3182ce, #4299e1);
+    color: #ffffff;
+    padding: 0.75rem 1rem;
+    font-weight: 600;
+    font-size: 0.875rem;
+    letter-spacing: 0.01em;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.2);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.tool-call-header::before {
+    content: '';
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background-color: rgba(255, 255, 255, 0.7);
+    border-radius: 50%;
+    margin-right: 10px;
+}
+
+.tool-call-content {
+    padding: 1rem;
+    font-size: 0.875rem;
+    color: var(--light-text);
+    overflow-x: auto;
+    font-family: 'Roboto Mono', monospace;
+}
+
+.tool-call-content pre {
+    margin: 0;
+    padding: 0.75rem;
+    background-color: rgba(19, 23, 34, 0.6);
+    border-radius: 0.25rem;
+    overflow-x: auto;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    border: 1px solid var(--border-color);
+}
+
+.tool-call {
+    margin: 1rem 0;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    background-color: var(--panel-bg);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.tool-call:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    border-color: rgba(0, 192, 135, 0.3);
+}
+
+.tool-call h4 {
+    margin-bottom: 10px;
+    color: #2c5282;
+    font-weight: 600;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+}
+
+.tool-call h4::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background-color: #3182ce;
+    border-radius: 50%;
+    margin-right: 8px;
+}
+
+.tool-input {
+    background-color: #edf2f7;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 14px;
+    font-family: 'Fira Code', 'Cascadia Code', 'Source Code Pro', Menlo, Monaco, Consolas, monospace;
+    white-space: pre-wrap;
+    overflow-x: auto;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: #2d3748;
+    transition: var(--transition);
+}
+
+.tool-input:hover {
+    border-color: #3182ce;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}

@@ -1,0 +1,5 @@
+anthropic==0.50.0
+flask==3.0.3
+ccxt==4.4.88
+python-dotenv==1.0.0
+pandas==2.2.1
