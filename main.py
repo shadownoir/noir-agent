@@ -7,7 +7,7 @@ from flask import Flask, Blueprint, request, send_from_directory, render_templat
 from agents import LOG_FILE
 from agents.providers.llm import get_client, get_model_name
 from agents.persona.coinex_persona import get_coinex_trader_base_prompt
-from agents.tools.coinex.definitions import tools, get_available_functions
+from agents.tools.coinexFeature.definitions import tools, get_available_functions
 from agents.base_agent.agent import CoderAgent, get_progress
 
 # Initialize Anthropic client
