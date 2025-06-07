@@ -2,8 +2,8 @@
 {% block content %}
 <div class="progress-page">
     <div class="progress-header">
-        <h1 class="animated-title">Building Your Application</h1>
-        <p class="hero-subtitle">Our AI system is generating your application. You can monitor the progress below.</p>
+        <h1 class="animated-title">Executing Your Trading Strategy</h1>
+        <p class="hero-subtitle">TheNoir Agent is analyzing markets and executing your strategy. Monitor progress below.</p>
     </div>
     
     <div class="stats-container">
@@ -138,16 +138,16 @@
     .token-progress-bar {
         height: 100%;
         width: 0%;
-        background-color: #4caf50;
+        background-color: var(--accent-color);
         transition: width 0.5s ease, background-color 0.5s ease;
     }
     
     /* Make token limit section more prominent */
     .token-section:nth-child(2) {
-        border: 1px solid #e0e0e0;
+        border: 1px solid var(--border-color);
         border-radius: 6px;
         padding: 8px;
-        background-color: #f9f9f9;
+        background-color: rgba(58, 26, 106, 0.1);
         margin-bottom: 10px;
     }
     
@@ -163,9 +163,10 @@
         display: flex;
         flex-direction: column;
         padding: 15px;
-        background-color: #f8f9fa;
+        background-color: var(--card-bg);
         border-radius: 8px;
-        box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        box-shadow: var(--shadow);
+        border: 1px solid var(--border-color);
     }
     
     .stats-section.full-width {
@@ -187,7 +188,7 @@
     
     .time-label {
         font-weight: 600;
-        color: #555;
+        color: var(--accent-color);
     }
     
     .time-value {
@@ -207,15 +208,15 @@
         flex: 1;
         min-width: 200px;
         padding: 10px;
-        background-color: white;
+        background-color: var(--panel-bg);
         border-radius: 6px;
-        border: 1px solid #e0e0e0;
+        border: 1px solid var(--border-color);
     }
     
     /* Processing message styles */
     .processing-message {
-        background-color: #e8f4fd;
-        border-left: 4px solid #2196F3;
+        background-color: rgba(230, 200, 76, 0.1);
+        border-left: 4px solid var(--accent-color);
         padding: 10px 15px;
         margin: 15px 0;
         border-radius: 4px;
@@ -231,7 +232,7 @@
     }
     
     .processing-message i {
-        color: #2196F3;
+        color: var(--accent-color);
     }
     
     @keyframes pulse {

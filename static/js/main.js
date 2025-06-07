@@ -1,4 +1,4 @@
-// Main JavaScript for NoirAgent
+// Main JavaScript for TheNoir Agent
 
 document.addEventListener('DOMContentLoaded', function() {
     // Main page initialization code
@@ -15,16 +15,18 @@ document.addEventListener('DOMContentLoaded', function() {
             this.parentElement.classList.remove('form-focused');
         });
         
-        // Add typing animation for the placeholder
+        // Add typing animation for the placeholder with cursor effect
         const placeholderText = textarea.getAttribute('placeholder');
         textarea.setAttribute('placeholder', '');
         
         let i = 0;
         const typeWriter = () => {
             if (i < placeholderText.length && document.activeElement !== textarea) {
-                textarea.setAttribute('placeholder', placeholderText.substring(0, i + 1));
+                textarea.setAttribute('placeholder', placeholderText.substring(0, i + 1) + (i < placeholderText.length ? '|' : ''));
                 i++;
-                setTimeout(typeWriter, 50);
+                setTimeout(typeWriter, 60);
+            } else if (i >= placeholderText.length && document.activeElement !== textarea) {
+                textarea.setAttribute('placeholder', placeholderText);
             }
         };
         
@@ -34,11 +36,13 @@ document.addEventListener('DOMContentLoaded', function() {
     // Add button hover effect
     if (submitBtn) {
         submitBtn.addEventListener('mouseover', function() {
-            this.style.transform = 'translateY(-3px)';
+            this.style.transform = 'translateY(-3px) scale(1.05)';
+            this.style.boxShadow = '0 6px 15px rgba(230, 200, 76, 0.3)';
         });
         
         submitBtn.addEventListener('mouseout', function() {
-            this.style.transform = 'translateY(0)';
+            this.style.transform = 'translateY(0) scale(1)';
+            this.style.boxShadow = '';
         });
     }
 });

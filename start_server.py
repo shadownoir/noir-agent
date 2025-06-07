@@ -1,7 +1,6 @@
 
 #!/usr/bin/env python3
 """
-NoirAgent Server Startup Script
 This script sets up a virtual environment, installs requirements,
 and then starts the application. Works on Windows, macOS, and Linux.
 """
@@ -48,7 +47,7 @@ def is_venv_active():
 
 def main():
     # Parse command line arguments
-    parser = argparse.ArgumentParser(description='Start the NoirAgent server')
+    parser = argparse.ArgumentParser(description='Start the TheNoir server')
     parser.add_argument('--api', action='store_true', help='Start the FastAPI server instead of Flask')
     parser.add_argument('--port', type=int, default=None, help='Port to run the server on')
     args = parser.parse_args()

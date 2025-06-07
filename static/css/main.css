@@ -1,34 +1,34 @@
-/* Main CSS for CoinEx Trading System - Professional Trading Theme */
+/* Main CSS for KoziAGI - Modern Trader Theme */
 :root {
-    --primary-color: #0c1e35; /* Dark blue for professional trading look */
-    --secondary-color: #2c3e50; /* Dark slate blue */
-    --accent-color: #00c087; /* Bright green for trading indicators */
-    --accent-gradient: linear-gradient(135deg, #00c087, #00a3e0); /* Green to blue gradient */
-    --background-color: #131722; /* Dark background common in trading platforms */
-    --panel-bg: #1c2030; /* Slightly lighter than background for panels */
-    --text-color: #e0e3eb; /* Light gray text for dark background */
+    --primary-color: #0d1b2a; /* Deep navy blue for modern trading look */
+    --secondary-color: #1b263b; /* Rich navy blue */
+    --accent-color: #3498db; /* Vibrant blue for trading indicators */
+    --accent-gradient: linear-gradient(135deg, #3498db, #2ecc71); /* Blue to green gradient */
+    --background-color: #0a1622; /* Very dark blue background */
+    --panel-bg: #162636; /* Slightly lighter than background for panels */
+    --text-color: #e0e7ff; /* Light blue-white text for dark background */
     --light-text: #ffffff; /* White */
-    --muted-text: #9ba6b2; /* Muted text for less important info */
-    --border-color: #2a2e39; /* Dark borders */
-    --success-color: #00c087; /* Green for positive trades/gains */
-    --error-color: #ff3b30; /* Red for negative trades/losses */
-    --warning-color: #f7a600; /* Orange for warnings */
-    --info-color: #00a3e0; /* Blue for information */
-    --card-bg: #1c2030; /* Dark card background */
-    --card-hover: #252a3a; /* Slightly lighter on hover */
+    --muted-text: #8d9db6; /* Muted blue text for less important info */
+    --border-color: #2c3e50; /* Dark blue borders */
+    --success-color: #2ecc71; /* Green for positive trades/gains */
+    --error-color: #e74c3c; /* Red for negative trades/losses */
+    --warning-color: #f39c12; /* Orange for warnings */
+    --info-color: #3498db; /* Blue for information */
+    --card-bg: #162636; /* Dark card background */
+    --card-hover: #1e3a52; /* Slightly lighter on hover */
     --header-height: 70px;
     --footer-height: 60px;
     --container-width: 1400px;
-    --shadow: 0 4px 12px rgba(0, 0, 0, 0.2); /* Darker shadow */
-    --shadow-hover: 0 8px 16px rgba(0, 0, 0, 0.3); /* Shadow on hover */
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.3); /* Darker shadow */
+    --shadow-hover: 0 8px 16px rgba(0, 0, 0, 0.4); /* Shadow on hover */
     --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); /* Smoother transition */
-    --timeline-color-1: #2d3748; /* Dark gray for timeline start */
-    --timeline-color-2: #00c087; /* Green for timeline end */
-    --tool-marker-color: #00a3e0; /* Blue for tool markers */
-    --llm-marker-color: #00c087; /* Green for LLM markers */
-    --completed-marker-color: #00c087; /* Green for completed markers */
-    --chart-grid-color: #2a2e39; /* Grid lines in charts */
-    --chart-line-color: #00c087; /* Chart lines */
+    --timeline-color-1: #1b263b; /* Dark blue for timeline start */
+    --timeline-color-2: #3498db; /* Blue for timeline end */
+    --tool-marker-color: #3498db; /* Blue for tool markers */
+    --llm-marker-color: #2ecc71; /* Green for LLM markers */
+    --completed-marker-color: #2ecc71; /* Green for completed markers */
+    --chart-grid-color: #2c3e50; /* Grid lines in charts */
+    --chart-line-color: #3498db; /* Chart lines */
 }
 
 * {
@@ -62,7 +62,7 @@ body {
     left: 0;
     width: 100%;
     height: 100%;
-    background: linear-gradient(135deg, rgba(12, 30, 53, 0.95) 0%, rgba(28, 32, 48, 0.95) 100%);
+    background: linear-gradient(135deg, rgba(10, 22, 34, 0.95) 0%, rgba(27, 38, 59, 0.95) 100%);
     z-index: -1;
 }
 
@@ -73,7 +73,7 @@ body {
     right: 0;
     width: 60%;
     height: 100%;
-    background: radial-gradient(circle at top right, rgba(0, 192, 135, 0.1) 0%, rgba(19, 23, 34, 0) 70%);
+    background: radial-gradient(circle at top right, rgba(52, 152, 219, 0.1) 0%, rgba(10, 22, 34, 0) 70%);
     z-index: -1;
 }
 
@@ -84,7 +84,7 @@ body {
     left: 0;
     width: 60%;
     height: 60%;
-    background: radial-gradient(circle at bottom left, rgba(0, 163, 224, 0.1) 0%, rgba(19, 23, 34, 0) 70%);
+    background: radial-gradient(circle at bottom left, rgba(46, 204, 113, 0.1) 0%, rgba(10, 22, 34, 0) 70%);
     z-index: -1;
 }
 
@@ -96,7 +96,7 @@ body {
     display: flex;
     flex-direction: column;
     box-shadow: var(--shadow);
-    background-color: rgba(28, 32, 48, 0.95);
+    background-color: rgba(22, 38, 54, 0.95);
     border-radius: 0;
     position: relative;
     z-index: 1;
@@ -118,7 +118,7 @@ body {
     z-index: 100;
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
-    background-color: rgba(28, 32, 48, 0.98);
+    background-color: rgba(13, 27, 42, 0.98);
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
 }
 
@@ -147,14 +147,14 @@ body {
 
 .version-badge {
     font-size: 0.65rem;
-    background-color: rgba(0, 192, 135, 0.2);
+    background-color: rgba(52, 152, 219, 0.2);
     color: var(--accent-color);
     padding: 2px 6px;
     border-radius: 10px;
     margin-left: 8px;
     font-weight: 500;
     letter-spacing: 0.5px;
-    border: 1px solid rgba(0, 192, 135, 0.3);
+    border: 1px solid rgba(46, 204, 113, 0.3);
 }
 
 /* Market Ticker */
@@ -672,19 +672,19 @@ body {
 }
 
 .card:hover {
-transform: translateY(-5px);
-box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
 }
 
 /* Progress Page Styles */
 .progress-page {
-width: 100%;
-min-height: calc(100vh - var(--header-height) - var(--footer-height));
-display: flex;
-flex-direction: column;
-background-color: var(--background-color);
-padding: 0 20px;
-animation: fadeIn 1s ease-out;
+    width: 100%;
+    min-height: calc(100vh - var(--header-height) - var(--footer-height));
+    display: flex;
+    flex-direction: column;
+    background-color: var(--background-color);
+    padding: 0 20px;
+    animation: fadeIn 1s ease-out;
 }
 
 .progress-header {
@@ -843,15 +843,9 @@ textarea::placeholder, input::placeholder {
 }
 
 @keyframes pulse {
-    0% {
-        transform: scale(1);
-    }
-    50% {
-        transform: scale(1.05);
-    }
-    100% {
-        transform: scale(1);
-    }
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
 }
 
 /* Progress Page Styles */

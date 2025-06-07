@@ -1,4 +1,4 @@
-// Progress JavaScript for NoirAgent
+// Progress JavaScript for BaseCode Agent
 
 document.addEventListener('DOMContentLoaded', function() {
     const progressElement = document.getElementById('progress');

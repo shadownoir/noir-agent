@@ -5,7 +5,7 @@
     margin: 20px 0;
     overflow: hidden;
     box-shadow: var(--shadow);
-    background-color: #ffffff;
+    background-color: var(--panel-bg);
     transition: var(--transition);
     position: relative;
 }
@@ -16,7 +16,7 @@
 }
 
 .tool-call-header {
-    background: linear-gradient(135deg, #3182ce, #4299e1);
+    background: linear-gradient(135deg, #1b263b, #3498db);
     color: #ffffff;
     padding: 0.75rem 1rem;
     font-weight: 600;
@@ -50,7 +50,7 @@
 .tool-call-content pre {
     margin: 0;
     padding: 0.75rem;
-    background-color: rgba(19, 23, 34, 0.6);
+    background-color: rgba(10, 22, 34, 0.8);
     border-radius: 0.25rem;
     overflow-x: auto;
     font-family: 'Roboto Mono', monospace;
@@ -70,12 +70,12 @@
 
 .tool-call:hover {
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-    border-color: rgba(0, 192, 135, 0.3);
+    border-color: rgba(52, 152, 219, 0.3);
 }
 
 .tool-call h4 {
     margin-bottom: 10px;
-    color: #2c5282;
+    color: #3498db;
     font-weight: 600;
     font-size: 0.95rem;
     display: flex;
@@ -87,14 +87,14 @@
     display: inline-block;
     width: 6px;
     height: 6px;
-    background-color: #3182ce;
+    background-color: #2ecc71;
     border-radius: 50%;
     margin-right: 8px;
 }
 
 .tool-input {
-    background-color: #edf2f7;
-    border: 1px solid #e2e8f0;
+    background-color: #1e3a52;
+    border: 1px solid var(--border-color);
     border-radius: 8px;
     padding: 14px;
     font-family: 'Fira Code', 'Cascadia Code', 'Source Code Pro', Menlo, Monaco, Consolas, monospace;
@@ -102,12 +102,12 @@
     overflow-x: auto;
     font-size: 0.9rem;
     line-height: 1.5;
-    color: #2d3748;
+    color: var(--text-color);
     transition: var(--transition);
 }
 
 .tool-input:hover {
-    border-color: #3182ce;
+    border-color: #3498db;
 }
 
 @keyframes fadeIn {

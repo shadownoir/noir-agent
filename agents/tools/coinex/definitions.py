@@ -100,6 +100,71 @@ def get_tools():
             "required": ["symbol", "amount"]
         }
     },
+    # Order management tools
+    {
+        "name": "cancel_order",
+        "description": "Cancel an open order on CoinEx spot market.",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "order_id": {
+                    "type": "string",
+                    "description": "The ID of the order to cancel"
+                },
+                "symbol": {
+                    "type": "string",
+                    "description": "Trading pair symbol (e.g., 'BTC/USDT')"
+                }
+            },
+            "required": ["order_id", "symbol"]
+        }
+    },
+    {
+        "name": "cancel_all_orders",
+        "description": "Cancel all open orders, optionally filtered by symbol.",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "symbol": {
+                    "type": "string",
+                    "description": "Trading pair symbol (e.g., 'BTC/USDT'). If provided, only cancels orders for this symbol. If not provided, cancels all open orders across all symbols."
+                }
+            },
+            "required": []
+        }
+    },
+    {
+        "name": "get_open_orders",
+        "description": "Get a list of all open orders, optionally filtered by symbol.",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "symbol": {
+                    "type": "string",
+                    "description": "Trading pair symbol (e.g., 'BTC/USDT'). If provided, only returns orders for this symbol. If not provided, returns all open orders across all symbols."
+                }
+            },
+            "required": []
+        }
+    },
+    {
+        "name": "get_order_status",
+        "description": "Get the status of a specific order.",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "order_id": {
+                    "type": "string",
+                    "description": "The ID of the order to check"
+                },
+                "symbol": {
+                    "type": "string",
+                    "description": "Trading pair symbol (e.g., 'BTC/USDT')"
+                }
+            },
+            "required": ["order_id", "symbol"]
+        }
+    },
     # Market data tools
     {
         "name": "get_ticker",
@@ -186,6 +251,8 @@ def get_available_functions():
     from agents.tools.coinex.task_management import task_completed
     from agents.tools.coinex.buy_sell import buy_limit, buy_market, sell_limit, sell_market
     from agents.tools.coinex.market_data import get_ticker, get_order_book, get_ohlcv, get_available_markets, get_account_balance
+    from agents.tools.coinex.cancel_order import cancel_order, cancel_all_orders
+    from agents.tools.coinex.open_orders import get_open_orders, get_order_status
     
     # Base tools available for all agent types
     available_functions = {
@@ -195,6 +262,11 @@ def get_available_functions():
         "buy_market": buy_market,
         "sell_limit": sell_limit,
         "sell_market": sell_market,
+        # Order management functions
+        "cancel_order": cancel_order,
+        "cancel_all_orders": cancel_all_orders,
+        "get_open_orders": get_open_orders,
+        "get_order_status": get_order_status,
         # Market data functions
         "get_ticker": get_ticker,
         "get_order_book": get_order_book,

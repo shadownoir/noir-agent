@@ -787,7 +787,7 @@ class CoderAgent:
                     
                     use_tool_caller = True  # Flag to indicate we're using the tool caller
                     # Add all tool calls to the output
-                    # output += "<strong>[Noir Agent - Tool Calls]</strong> " + content + "\n"
+                    # output += "<strong>[Agent - Tool Calls]</strong> " + content + "\n"
                     
                     # First, add the assistant message with all tool calls
                     assistant_content = []
