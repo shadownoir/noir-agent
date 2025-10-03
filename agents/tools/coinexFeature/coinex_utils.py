@@ -1,6 +1,7 @@
 import os
 import ccxt
 from dotenv import load_dotenv
+from pathlib import Path
 
 def get_coinex_futures_client():
     """
@@ -10,19 +11,24 @@ def get_coinex_futures_client():
         ccxt.coinex.coinex: Authenticated CoinEx futures client instance
     """
     # Load environment variables from .env file
-    load_dotenv()
+    # Get the project root directory (3 levels up from this file)
+    project_root = Path(__file__).parent.parent.parent.parent
+    env_path = project_root / '.env'
+    load_dotenv(dotenv_path=env_path)
     
     # Get API credentials from environment variables
-    api_key = os.getenv('COINEX_API_KEY')
-    api_secret = os.getenv('COINEX_SECRET_KEY')
+    # CoinEx uses 'access_id' and 'secret_key' as parameter names
+    access_id = os.getenv('COINEX_API_KEY', '').strip()
+    secret_key = os.getenv('COINEX_SECRET_KEY', '').strip()
     
-    if not api_key or not api_secret:
-        raise ValueError("COINEX_API_KEY and COINEX_SECRET_KEY must be set in the .env file")
+    if not access_id or not secret_key:
+        raise ValueError(f"COINEX_API_KEY and COINEX_SECRET_KEY must be set in the .env file at {env_path}")
     
     # Initialize CoinEx client with API credentials
+    # CCXT maps 'apiKey' to CoinEx's 'access_id' and 'secret' to 'secret_key'
     client = ccxt.coinex({
-        'apiKey': api_key,
-        'secret': api_secret,
+        'apiKey': access_id,
+        'secret': secret_key,
         'enableRateLimit': True,  # Prevent rate limit errors
         'options': {
             'defaultType': 'swap',  # Set to futures/swap market

@@ -186,12 +186,12 @@ def futures_get_positions(symbol=None):
         # Get authenticated CoinEx futures client
         client = get_coinex_futures_client()
         
-        # Get positions
+        # Get positions - add explicit params for swap market
         if symbol:
-            positions = client.fetch_positions(symbols=[symbol])
+            positions = client.fetch_positions(symbols=[symbol], params={'type': 'swap'})
             message = f"Successfully retrieved positions for {symbol}"
         else:
-            positions = client.fetch_positions()
+            positions = client.fetch_positions(params={'type': 'swap'})
             message = "Successfully retrieved all positions"
         
         # Filter out positions with zero contracts

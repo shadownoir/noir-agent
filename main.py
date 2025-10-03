@@ -133,9 +133,7 @@ def token_stats():
         # Add cost estimation
         # Cost rates per million tokens (approximate values)
         cost_rates = {
-            "claude-3-7-sonnet-20250219": {"input": 3.0, "output": 15.0},  # $3 per 1M input tokens, $15 per 1M output tokens
-            "claude-3-5-sonnet-20240620": {"input": 3.0, "output": 15.0},
-            "claude-3-haiku-20240307": {"input": 0.25, "output": 1.25},  # $0.25 per 1M input tokens, $1.25 per 1M output tokens
+            "claude-sonnet-4-5-20250929": {"input": 3.0, "output": 15.0},  # $3 per 1M input tokens, $15 per 1M output tokens
             "default": {"input": 3.0, "output": 15.0}  # Default to Sonnet pricing
         }
         

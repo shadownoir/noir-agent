@@ -1,5 +1,7 @@
 from agents.tools.coinexFeature.coinex_utils import get_coinex_futures_client
 import logging
+import time
+from datetime import datetime, timedelta
 
 def futures_trade(symbol, side, amount, leverage=None, price=None, stop_loss=None, take_profit=None):
     """
@@ -93,6 +95,66 @@ def futures_trade(symbol, side, amount, leverage=None, price=None, stop_loss=Non
             "success": False,
             "error": str(e),
             "message": f"Failed to execute futures trade: {str(e)}"
+        }
+
+def futures_rest_time(duration_minutes, reason=None):
+    """
+    Allows the trading agent to take a break for a specified duration. During this time,
+    the agent will not actively monitor the market but existing positions and orders remain active.
+    The function will sleep for the specified duration, effectively pausing the agent's execution.
+    
+    Args:
+        duration_minutes (int): Duration in minutes for the rest period
+        reason (str, optional): Reason for taking a break, for logging purposes
+    
+    Returns:
+        dict: Information about the rest period including start time, end time, and duration
+    """
+    try:
+        # Validate input
+        if not isinstance(duration_minutes, (int, float)) or duration_minutes <= 0:
+            return {
+                "success": False,
+                "error": "Invalid duration",
+                "message": "Duration must be a positive number of minutes"
+            }
+        
+        # Calculate start and end times
+        start_time = datetime.now()
+        end_time = start_time + timedelta(minutes=duration_minutes)
+        
+        # Log the rest period
+        reason_msg = f" for {reason}" if reason else ""
+        logging.info(f"Agent taking a rest period of {duration_minutes} minutes{reason_msg}. Will resume at {end_time.strftime('%Y-%m-%d %H:%M:%S')}")
+        
+        # Convert minutes to seconds for the sleep function
+        sleep_seconds = duration_minutes * 60
+        
+        # Actually sleep for the specified duration
+        # This will pause the agent's execution
+        logging.info(f"Sleeping for {sleep_seconds} seconds...")
+        time.sleep(sleep_seconds)
+        
+        # Log when the agent wakes up
+        wake_time = datetime.now()
+        logging.info(f"Agent waking up at {wake_time.strftime('%Y-%m-%d %H:%M:%S')} after rest period")
+        
+        # Return information about the rest period
+        return {
+            "success": True,
+            "message": f"Completed rest period of {duration_minutes} minutes{reason_msg}",
+            "start_time": start_time.strftime("%Y-%m-%d %H:%M:%S"),
+            "end_time": end_time.strftime("%Y-%m-%d %H:%M:%S"),
+            "actual_end_time": wake_time.strftime("%Y-%m-%d %H:%M:%S"),
+            "duration_minutes": duration_minutes,
+            "reason": reason
+        }
+    except Exception as e:
+        logging.error(f"Error during rest period: {str(e)}")
+        return {
+            "success": False,
+            "error": str(e),
+            "message": f"Failed during rest period: {str(e)}"
         }
 
 def task_completed(force_completion=False):

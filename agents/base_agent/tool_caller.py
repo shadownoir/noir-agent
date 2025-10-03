@@ -467,7 +467,22 @@ class ToolCaller:
             # Handle list content
             if isinstance(content, list):
                 sanitized_content = []
+                filtered_tool_ids = set()  # Track IDs of filtered tools
                 
+                # First pass: identify filtered tool IDs
+                for block in content:
+                    if isinstance(block, dict):
+                        if block.get("type") == "tool_use":
+                            tool_name = block.get("name", "")
+                            if tool_name not in self.available_functions:
+                                filtered_tool_ids.add(block.get("id", ""))
+                    elif hasattr(block, "type"):
+                        if block.type == "tool_use":
+                            tool_name = block.name
+                            if tool_name not in self.available_functions:
+                                filtered_tool_ids.add(block.id if hasattr(block, "id") else "")
+                
+                # Second pass: build sanitized content
                 for block in content:
                     # Dictionary blocks (most common case)
                     if isinstance(block, dict):
@@ -494,11 +509,16 @@ class ToolCaller:
                                     "text": f"[Attempted to call undefined tool: {tool_name}. Please use only defined tools.]"
                                 })
                         elif block_type == "tool_result":
-                            sanitized_content.append({
-                                "type": "tool_result",
-                                "tool_use_id": block.get("tool_use_id", ""),
-                                "content": block.get("content", "")
-                            })
+                            # Only include tool_result if its tool_use wasn't filtered
+                            tool_use_id = block.get("tool_use_id", "")
+                            if tool_use_id not in filtered_tool_ids:
+                                sanitized_content.append({
+                                    "type": "tool_result",
+                                    "tool_use_id": tool_use_id,
+                                    "content": block.get("content", "")
+                                })
+                            else:
+                                logger.debug(f"Filtering out tool_result for filtered tool: {tool_use_id}")
                         else:
                             # Copy other block types but remove execution_status
                             sanitized_block = {k: v for k, v in block.items() if k != "execution_status"}
@@ -526,11 +546,16 @@ class ToolCaller:
                                     "text": f"[Attempted to call undefined tool: {tool_name}. Please use only defined tools.]"
                                 })
                         elif block.type == "tool_result":
-                            sanitized_content.append({
-                                "type": "tool_result",
-                                "tool_use_id": block.tool_use_id if hasattr(block, "tool_use_id") else "",
-                                "content": block.content if hasattr(block, "content") else ""
-                            })
+                            # Only include tool_result if its tool_use wasn't filtered
+                            tool_use_id = block.tool_use_id if hasattr(block, "tool_use_id") else ""
+                            if tool_use_id not in filtered_tool_ids:
+                                sanitized_content.append({
+                                    "type": "tool_result",
+                                    "tool_use_id": tool_use_id,
+                                    "content": block.content if hasattr(block, "content") else ""
+                                })
+                            else:
+                                logger.debug(f"Filtering out tool_result for filtered tool: {tool_use_id}")
                 
                 sanitized_msg["content"] = sanitized_content
             # Handle other types of content

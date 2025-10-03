@@ -7,14 +7,14 @@ and tools without modifying the existing codebase.
 
 # Available models
 MODELS = {
-    "default": "claude-3-5-haiku-20241022",  # Default model (Haiku)
-    "basic": "claude-3-5-haiku-20241022",
-    "advanced": "claude-3-5-haiku-20241022"   # Sonnet 3.7 model (Sonnet)
+    "default": "claude-sonnet-4-5-20250929",  # Default model (Haiku)
+    "basic": "claude-sonnet-4-5-20250929",
+    "advanced": "claude-sonnet-4-5-20250929"   # Sonnet 3.7 model (Sonnet)
 }
 
 # Model-specific max token configurations
 MODEL_MAX_TOKENS = {
-    "claude-3-5-haiku-20241022": 8192,  # Default max tokens for Haiku
+    "claude-sonnet-4-5-20250929": 8192,  # Default max tokens for Haiku
 }
 
 # Model-specific pricing information (cost per 1000 tokens)

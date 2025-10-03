@@ -6,7 +6,7 @@
     --accent-gradient: linear-gradient(135deg, #3498db, #2ecc71); /* Blue to green gradient */
     --background-color: #0a1622; /* Very dark blue background */
     --panel-bg: #162636; /* Slightly lighter than background for panels */
-    --text-color: #e0e7ff; /* Light blue-white text for dark background */
+    --text-color: #1b263b; /* Dark navy blue text for light background */
     --light-text: #ffffff; /* White */
     --muted-text: #8d9db6; /* Muted blue text for less important info */
     --border-color: #2c3e50; /* Dark blue borders */

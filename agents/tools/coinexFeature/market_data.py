@@ -158,8 +158,8 @@ def futures_get_account_balance():
         # Get authenticated CoinEx futures client
         client = get_coinex_futures_client()
         
-        # Get account balance
-        balance = client.fetch_balance()
+        # Get account balance - try with explicit params for swap market
+        balance = client.fetch_balance(params={'type': 'swap'})
         
         # Filter out zero balances for better readability
         non_zero_balances = {
@@ -183,7 +183,7 @@ def futures_get_account_balance():
             "message": f"Failed to retrieve account balance: {str(e)}"
         }
 
-def futures_get_available_markets():
+def futures_get_available_markets(limit=None):
     """
     Get all available futures trading pairs on CoinEx.
     
@@ -206,7 +206,14 @@ def futures_get_available_markets():
         # Extract just the symbols for easier reading
         futures_symbols = list(futures_markets.keys())
         
-        message = f"Successfully retrieved {len(futures_symbols)} available futures markets"
+        # Apply limit if specified
+        if limit is not None and isinstance(limit, int) and limit > 0:
+            futures_symbols = futures_symbols[:limit]
+            # Update the markets dictionary to only include the limited symbols
+            futures_markets = {symbol: futures_markets[symbol] for symbol in futures_symbols}
+            message = f"Successfully retrieved {len(futures_symbols)} of {len(list(client.markets.keys()))} available futures markets (limited)"
+        else:
+            message = f"Successfully retrieved {len(futures_symbols)} available futures markets"
         logging.info(message)
         return {
             "success": True,

@@ -10,8 +10,8 @@ def get_tools():
     """Return the list of tools based on the current agent type."""
     # Base tools available for all agent types
     futures_tools = [
-    # Trading tools
-    {
+        # Trading tools
+        {
         "name": "futures_buy_long",
         "description": "Open a long position (buy) on CoinEx futures market.",
         "input_schema": {
@@ -344,13 +344,31 @@ def get_tools():
             "required": []
         }
     },
+    # {
+    #     "name": "futures_get_available_markets",
+    #     "description": "Get all available futures trading pairs on CoinEx.",
+    #     "input_schema": {
+    #         "type": "object",
+    #         "properties": {},
+    #         "required": []
+    #     }
+    # },
     {
-        "name": "futures_get_available_markets",
-        "description": "Get all available futures trading pairs on CoinEx.",
+        "name": "futures_rest_time",
+        "description": "Allow the trading agent to take a break for a specified duration. During this time, the agent will not actively monitor the market but existing positions and orders remain active.",
         "input_schema": {
             "type": "object",
-            "properties": {},
-            "required": []
+            "properties": {
+                "duration_minutes": {
+                    "type": "integer",
+                    "description": "Duration in minutes for the rest period"
+                },
+                "reason": {
+                    "type": "string",
+                    "description": "Optional reason for taking a break, for logging purposes"
+                }
+            },
+            "required": ["duration_minutes"]
         }
     }
 ]
@@ -370,13 +388,13 @@ def get_available_functions():
     )
     from agents.tools.coinexFeature.market_data import (
         futures_get_ticker, futures_get_order_book, futures_get_ohlcv,
-        futures_get_funding_rate, futures_get_available_markets, futures_get_account_balance
+        futures_get_funding_rate, futures_get_account_balance
     )
     from agents.tools.coinexFeature.order_management import (
         futures_cancel_order, futures_cancel_all_orders,
         futures_get_open_orders, futures_get_order_status
     )
-    from agents.tools.coinexFeature.task_management import task_completed
+    from agents.tools.coinexFeature.task_management import futures_rest_time
     
     # Base tools available for all agent types
     available_functions = {
@@ -403,11 +421,11 @@ def get_available_functions():
         "futures_get_order_book": futures_get_order_book,
         "futures_get_ohlcv": futures_get_ohlcv,
         "futures_get_funding_rate": futures_get_funding_rate,
-        "futures_get_available_markets": futures_get_available_markets,
+        # "futures_get_available_markets": futures_get_available_markets,
         "futures_get_account_balance": futures_get_account_balance,
         
         # Task management
-        "task_completed": task_completed
+        "futures_rest_time": futures_rest_time
     }
     
     return available_functions
