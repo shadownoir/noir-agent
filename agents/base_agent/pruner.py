@@ -296,7 +296,7 @@ def prune_messages(messages, max_tokens):
     
     # Register pruned tool IDs with the tool caller
     if pruned_tool_ids and hasattr(self, "tool_caller"):
-        self.tool_caller.register_pruned_tool_ids(pruned_tool_ids)
+        pass # pruned_tool_ids tracked but not registered
 
     # Build the final message list
     keep_messages = [working_messages[i] for i in sorted(keep_indices)]
@@ -435,7 +435,7 @@ def prune_messages(messages, max_tokens):
     pruned_messages.extend(compressed_keep_messages)
 
     # Log the results
-    new_token_count = self.estimate_token_count(pruned_messages)
+    new_token_count = estimate_token_count(pruned_messages)
     logger.info(f"Pruned to {len(pruned_messages)} messages with ~{new_token_count} tokens (with compression applied)")
     
     # If we're still over the limit after pruning, apply a more aggressive second pass
@@ -647,7 +647,7 @@ def prune_messages(messages, max_tokens):
             second_pass_messages.append(recent_user)
         
         # Log the results of the second pass
-        final_token_count = self.estimate_token_count(second_pass_messages)
+        final_token_count = estimate_token_count(second_pass_messages)
         logger.warning(f"Second pass pruning: reduced to {len(second_pass_messages)} messages with ~{final_token_count} tokens")
         
         return second_pass_messages
