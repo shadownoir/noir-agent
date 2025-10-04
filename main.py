@@ -6,7 +6,7 @@ from flask import Flask, Blueprint, request, send_from_directory, render_templat
 # Import from restructured modules
 from agents import LOG_FILE
 from agents.providers.llm import get_client, get_model_name
-from agents.persona.coinex_persona import get_coinex_trader_base_prompt
+from agents.persona.persona import get_system_prompt
 from agents.tools.coinexFeature.definitions import tools, get_available_functions
 from agents.base_agent.agent import CoderAgent, get_progress
 
@@ -23,7 +23,7 @@ app = Flask(__name__,
 base_agent = CoderAgent(
     anthropic_client=anthropic_client,
     model_name=MODEL_NAME,
-    system_prompt=get_coinex_trader_base_prompt(),
+    system_prompt=get_system_prompt(),
     tools=tools,
     available_functions=get_available_functions(),
     log_file=LOG_FILE

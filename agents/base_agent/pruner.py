@@ -294,9 +294,7 @@ def prune_messages(messages, max_tokens):
             (result_idx is None or result_idx not in keep_indices):
             pruned_tool_ids.add(tool_id)
     
-    # Register pruned tool IDs with the tool caller
-    if pruned_tool_ids and hasattr(self, "tool_caller"):
-        pass # pruned_tool_ids tracked but not registered
+    # Note: pruned_tool_ids tracked but not registered (standalone function)
 
     # Build the final message list
     keep_messages = [working_messages[i] for i in sorted(keep_indices)]

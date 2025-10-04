@@ -62,7 +62,8 @@ def futures_set_stop_loss(symbol, price, position_id=None):
             position = positions[0]
             position_id = position.get('id')
             position_side = position.get('side')
-            position_amount = position.get('contracts')
+            # Use contractSize (amount in base currency) instead of contracts
+            position_amount = abs(position.get('contractSize', position.get('contracts', 0)))
         else:
             # Get position details
             position = client.fetch_position(position_id, symbol)
@@ -73,7 +74,11 @@ def futures_set_stop_loss(symbol, price, position_id=None):
                     "message": f"Failed to set stop loss: Position {position_id} not found for {symbol}"
                 }
             position_side = position.get('side')
-            position_amount = position.get('contracts')
+            # Use contractSize (amount in base currency) instead of contracts
+            position_amount = abs(position.get('contractSize', position.get('contracts', 0)))
+        
+        # Ensure amount meets minimum precision (round to 1 decimal place for CAKE)
+        position_amount = round(position_amount, 1)
         
         # Determine side for stop loss order (opposite of position side)
         stop_side = 'sell' if position_side == 'long' else 'buy'
@@ -131,7 +136,8 @@ def futures_set_take_profit(symbol, price, position_id=None):
             position = positions[0]
             position_id = position.get('id')
             position_side = position.get('side')
-            position_amount = position.get('contracts')
+            # Use contractSize (amount in base currency) instead of contracts
+            position_amount = abs(position.get('contractSize', position.get('contracts', 0)))
         else:
             # Get position details
             position = client.fetch_position(position_id, symbol)
@@ -142,7 +148,11 @@ def futures_set_take_profit(symbol, price, position_id=None):
                     "message": f"Failed to set take profit: Position {position_id} not found for {symbol}"
                 }
             position_side = position.get('side')
-            position_amount = position.get('contracts')
+            # Use contractSize (amount in base currency) instead of contracts
+            position_amount = abs(position.get('contractSize', position.get('contracts', 0)))
+        
+        # Ensure amount meets minimum precision (round to 1 decimal place for CAKE)
+        position_amount = round(position_amount, 1)
         
         # Determine side for take profit order (opposite of position side)
         tp_side = 'sell' if position_side == 'long' else 'buy'
