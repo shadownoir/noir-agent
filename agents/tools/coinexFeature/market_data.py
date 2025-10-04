@@ -183,15 +183,15 @@ def futures_get_account_balance():
             "message": f"Failed to retrieve account balance: {str(e)}"
         }
 
-def futures_get_available_markets(limit=5):
+def futures_get_available_markets(limit=10):
     """
-    Get top 5 most volatile futures trading pairs on CoinEx based on 24h price change.
+    Get top 10 most volatile futures trading pairs on CoinEx based on 24h price change.
     
     Args:
-        limit: Number of top markets to return (default: 5)
+        limit: Number of top markets to return (default: 10)
     
     Returns:
-        dict: Top 5 most volatile futures markets
+        dict: Top 10 most volatile futures markets
     """
     try:
         # Get authenticated CoinEx futures client
@@ -231,8 +231,8 @@ def futures_get_available_markets(limit=5):
         # Sort by absolute price change (descending) - most volatile first
         markets_with_change.sort(key=lambda x: x['abs_price_change'], reverse=True)
         
-        # Get top markets (default 5)
-        top_limit = limit if limit and isinstance(limit, int) and limit > 0 else 5
+        # Get top markets (default 10)
+        top_limit = limit if limit and isinstance(limit, int) and limit > 0 else 10
         top_markets = markets_with_change[:top_limit]
         
         # Extract data
