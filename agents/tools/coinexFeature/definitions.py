@@ -346,13 +346,13 @@ def get_tools():
     },
     {
         "name": "futures_get_available_markets",
-        "description": "Get top 5 most volatile futures trading pairs on CoinEx sorted by 24h price change percentage. Returns the markets with the biggest price movements for best trading opportunities.",
+        "description": "Get top 10 most volatile futures trading pairs on CoinEx sorted by 24h price change percentage. Returns the markets with the biggest price movements for best trading opportunities.",
         "input_schema": {
             "type": "object",
             "properties": {
                 "limit": {
                     "type": "integer",
-                    "description": "Number of top markets to return (default: 5)"
+                    "description": "Number of top markets to return (default: 10)"
                 }
             },
             "required": []
