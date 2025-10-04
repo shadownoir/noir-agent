@@ -1,34 +1,35 @@
 /* Main CSS for KoziAGI - Modern Trader Theme */
 :root {
-    --primary-color: #0d1b2a; /* Deep navy blue for modern trading look */
-    --secondary-color: #1b263b; /* Rich navy blue */
-    --accent-color: #3498db; /* Vibrant blue for trading indicators */
-    --accent-gradient: linear-gradient(135deg, #3498db, #2ecc71); /* Blue to green gradient */
-    --background-color: #0a1622; /* Very dark blue background */
-    --panel-bg: #162636; /* Slightly lighter than background for panels */
-    --text-color: #1b263b; /* Dark navy blue text for light background */
-    --light-text: #ffffff; /* White */
-    --muted-text: #8d9db6; /* Muted blue text for less important info */
-    --border-color: #2c3e50; /* Dark blue borders */
-    --success-color: #2ecc71; /* Green for positive trades/gains */
-    --error-color: #e74c3c; /* Red for negative trades/losses */
-    --warning-color: #f39c12; /* Orange for warnings */
-    --info-color: #3498db; /* Blue for information */
-    --card-bg: #162636; /* Dark card background */
-    --card-hover: #1e3a52; /* Slightly lighter on hover */
+    --primary-color: #1a1a2e; /* Deep purple-navy */
+    --secondary-color: #4a5568; /* Slate gray */
+    --accent-color: #6366f1; /* Vibrant indigo */
+    --accent-gradient: linear-gradient(135deg, #6366f1, #8b5cf6); /* Indigo to purple gradient */
+    --background-color: #f8fafc; /* Very light gray-blue background */
+    --panel-bg: #ffffff; /* Pure white for panels */
+    --text-color: #1e293b; /* Dark slate text */
+    --light-text: #64748b; /* Medium slate for secondary text */
+    --muted-text: #94a3b8; /* Muted slate text */
+    --border-color: #e2e8f0; /* Light gray borders */
+    --success-color: #10b981; /* Emerald green */
+    --error-color: #ef4444; /* Bright red */
+    --warning-color: #f59e0b; /* Amber */
+    --info-color: #3b82f6; /* Blue */
+    --card-bg: #ffffff; /* White card background */
+    --card-hover: #f1f5f9; /* Very light gray on hover */
     --header-height: 70px;
     --footer-height: 60px;
     --container-width: 1400px;
-    --shadow: 0 4px 12px rgba(0, 0, 0, 0.3); /* Darker shadow */
-    --shadow-hover: 0 8px 16px rgba(0, 0, 0, 0.4); /* Shadow on hover */
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+    --shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.15); /* Shadow on hover */
     --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); /* Smoother transition */
-    --timeline-color-1: #1b263b; /* Dark blue for timeline start */
-    --timeline-color-2: #3498db; /* Blue for timeline end */
-    --tool-marker-color: #3498db; /* Blue for tool markers */
-    --llm-marker-color: #2ecc71; /* Green for LLM markers */
-    --completed-marker-color: #2ecc71; /* Green for completed markers */
-    --chart-grid-color: #2c3e50; /* Grid lines in charts */
-    --chart-line-color: #3498db; /* Chart lines */
+    --timeline-color-1: #6366f1; /* Indigo for timeline start */
+    --timeline-color-2: #8b5cf6; /* Purple for timeline end */
+    --tool-marker-color: #6366f1; /* Indigo for tool markers */
+    --llm-marker-color: #8b5cf6; /* Purple for LLM markers */
+    --completed-marker-color: #10b981; /* Green for completed markers */
+    --chart-grid-color: #e2e8f0; /* Light grid lines */
+    --chart-line-color: #6366f1; /* Indigo chart lines */
+    --input-bg: #f8fafc; /* Light input background */
 }
 
 * {
@@ -41,7 +42,7 @@ body {
     font-family: 'Inter', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
     line-height: 1.6;
     color: var(--text-color);
-    background-color: var(--background-color);
+    background: linear-gradient(135deg, #f8fafc 0%, #e0e7ff 100%);
     min-height: 100vh;
     position: relative;
     overflow-x: hidden;
@@ -49,11 +50,6 @@ body {
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    background-image: url('/static/images/trading-bg-pattern.png');
-    background-size: cover;
-    background-attachment: fixed;
-    background-position: center;
-    background-blend-mode: overlay;
 }
 
 .background-gradient {
@@ -62,29 +58,31 @@ body {
     left: 0;
     width: 100%;
     height: 100%;
-    background: linear-gradient(135deg, rgba(10, 22, 34, 0.95) 0%, rgba(27, 38, 59, 0.95) 100%);
+    background: linear-gradient(135deg, #f8fafc 0%, #e0e7ff 50%, #fce7f3 100%);
     z-index: -1;
 }
 
 .background-gradient::before {
     content: "";
     position: absolute;
-    top: 0;
-    right: 0;
-    width: 60%;
-    height: 100%;
-    background: radial-gradient(circle at top right, rgba(52, 152, 219, 0.1) 0%, rgba(10, 22, 34, 0) 70%);
+    top: -50%;
+    right: -20%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
+    border-radius: 50%;
     z-index: -1;
 }
 
 .background-gradient::after {
     content: "";
     position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 60%;
-    height: 60%;
-    background: radial-gradient(circle at bottom left, rgba(46, 204, 113, 0.1) 0%, rgba(10, 22, 34, 0) 70%);
+    bottom: -30%;
+    left: -10%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.12) 0%, transparent 70%);
+    border-radius: 50%;
     z-index: -1;
 }
 
@@ -95,13 +93,10 @@ body {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    box-shadow: var(--shadow);
-    background-color: rgba(22, 38, 54, 0.95);
+    background-color: transparent;
     border-radius: 0;
     position: relative;
     z-index: 1;
-    border-left: 1px solid var(--border-color);
-    border-right: 1px solid var(--border-color);
 }
 
 /* Header Styles */
@@ -109,17 +104,16 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 15px 0;
+    padding: 15px 30px;
     height: var(--header-height);
     border-bottom: 1px solid var(--border-color);
-    background-color: var(--panel-bg);
+    background-color: rgba(255, 255, 255, 0.95);
     position: sticky;
     top: 0;
     z-index: 100;
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    background-color: rgba(13, 27, 42, 0.98);
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
 }
 
 .logo {
@@ -127,12 +121,12 @@ body {
     align-items: center;
     font-size: 1.3rem;
     font-weight: 700;
-    color: var(--light-text);
+    color: var(--primary-color);
     text-decoration: none;
     transition: var(--transition);
     letter-spacing: -0.02em;
     position: relative;
-    padding: 0 15px;
+    padding: 0;
 }
 
 .logo-text {
@@ -147,14 +141,14 @@ body {
 
 .version-badge {
     font-size: 0.65rem;
-    background-color: rgba(52, 152, 219, 0.2);
-    color: var(--accent-color);
-    padding: 2px 6px;
-    border-radius: 10px;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: #ffffff;
+    padding: 3px 8px;
+    border-radius: 12px;
     margin-left: 8px;
-    font-weight: 500;
+    font-weight: 600;
     letter-spacing: 0.5px;
-    border: 1px solid rgba(46, 204, 113, 0.3);
+    box-shadow: 0 2px 4px rgba(99, 102, 241, 0.2);
 }
 
 /* Market Ticker */
@@ -249,15 +243,15 @@ body {
 }
 
 .main-nav a {
-    color: var(--muted-text);
+    color: var(--secondary-color);
     text-decoration: none;
     font-weight: 500;
     transition: var(--transition);
-    font-size: 0.85rem;
+    font-size: 0.9rem;
     letter-spacing: 0.01em;
-    padding: 8px 12px;
+    padding: 8px 16px;
     position: relative;
-    border-radius: 4px;
+    border-radius: 8px;
     display: flex;
     align-items: center;
     gap: 8px;
@@ -268,8 +262,8 @@ body {
 }
 
 .main-nav a:hover {
-    color: var(--light-text);
-    background-color: rgba(0, 192, 135, 0.1);
+    color: var(--accent-color);
+    background-color: rgba(99, 102, 241, 0.08);
 }
 
 /* Footer Styles */
