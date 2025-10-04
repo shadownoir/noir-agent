@@ -183,12 +183,15 @@ def futures_get_account_balance():
             "message": f"Failed to retrieve account balance: {str(e)}"
         }
 
-def futures_get_available_markets(limit=None):
+def futures_get_available_markets(limit=5):
     """
-    Get all available futures trading pairs on CoinEx.
+    Get top 5 most volatile futures trading pairs on CoinEx based on 24h price change.
+    
+    Args:
+        limit: Number of top markets to return (default: 5)
     
     Returns:
-        dict: Available markets information
+        dict: Top 5 most volatile futures markets
     """
     try:
         # Get authenticated CoinEx futures client
@@ -197,28 +200,52 @@ def futures_get_available_markets(limit=None):
         # Load markets
         client.load_markets()
         
-        # Filter for futures markets only
-        futures_markets = {
-            symbol: data for symbol, data in client.markets.items()
-            if data.get('swap', False) or data.get('future', False)
-        }
+        # Fetch tickers to get price change data
+        tickers = client.fetch_tickers()
         
-        # Extract just the symbols for easier reading
-        futures_symbols = list(futures_markets.keys())
+        # Create list of futures markets with their 24h price change
+        markets_with_change = []
         
-        # Apply limit if specified
-        if limit is not None and isinstance(limit, int) and limit > 0:
-            futures_symbols = futures_symbols[:limit]
-            # Update the markets dictionary to only include the limited symbols
-            futures_markets = {symbol: futures_markets[symbol] for symbol in futures_symbols}
-            message = f"Successfully retrieved {len(futures_symbols)} of {len(list(client.markets.keys()))} available futures markets (limited)"
-        else:
-            message = f"Successfully retrieved {len(futures_symbols)} available futures markets"
+        for symbol, ticker in tickers.items():
+            # Only include perpetual futures (symbols ending with :USDT)
+            if ':USDT' in symbol:
+                price_change_pct = ticker.get('percentage')
+                
+                # Skip if no price change data
+                if price_change_pct is None:
+                    continue
+                    
+                # Get other data
+                last_price = ticker.get('last', 0)
+                base_volume = ticker.get('baseVolume', 0) or 0
+                quote_volume = ticker.get('quoteVolume', 0) or 0
+                
+                markets_with_change.append({
+                    'symbol': symbol,
+                    'price_change_pct': price_change_pct,
+                    'abs_price_change': abs(price_change_pct),
+                    'last_price': last_price,
+                    'volume': base_volume or quote_volume
+                })
+        
+        # Sort by absolute price change (descending) - most volatile first
+        markets_with_change.sort(key=lambda x: x['abs_price_change'], reverse=True)
+        
+        # Get top markets (default 5)
+        top_limit = limit if limit and isinstance(limit, int) and limit > 0 else 5
+        top_markets = markets_with_change[:top_limit]
+        
+        # Extract data
+        top_symbols = [m['symbol'] for m in top_markets]
+        
+        message = f"Top {len(top_symbols)} most volatile futures markets"
         logging.info(message)
+        
         return {
             "success": True,
-            "markets": futures_markets,
-            "symbols": futures_symbols,
+            "symbols": top_symbols,
+            "price_changes": {m['symbol']: f"{m['price_change_pct']:.2f}%" for m in top_markets},
+            "prices": {m['symbol']: m['last_price'] for m in top_markets},
             "message": message
         }
     except Exception as e:

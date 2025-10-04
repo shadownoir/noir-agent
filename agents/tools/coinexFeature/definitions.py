@@ -344,15 +344,20 @@ def get_tools():
             "required": []
         }
     },
-    # {
-    #     "name": "futures_get_available_markets",
-    #     "description": "Get all available futures trading pairs on CoinEx.",
-    #     "input_schema": {
-    #         "type": "object",
-    #         "properties": {},
-    #         "required": []
-    #     }
-    # },
+    {
+        "name": "futures_get_available_markets",
+        "description": "Get top 5 most volatile futures trading pairs on CoinEx sorted by 24h price change percentage. Returns the markets with the biggest price movements for best trading opportunities.",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "limit": {
+                    "type": "integer",
+                    "description": "Number of top markets to return (default: 5)"
+                }
+            },
+            "required": []
+        }
+    },
     {
         "name": "futures_rest_time",
         "description": "Allow the trading agent to take a break for a specified duration. During this time, the agent will not actively monitor the market but existing positions and orders remain active.",
@@ -388,7 +393,7 @@ def get_available_functions():
     )
     from agents.tools.coinexFeature.market_data import (
         futures_get_ticker, futures_get_order_book, futures_get_ohlcv,
-        futures_get_funding_rate, futures_get_account_balance
+        futures_get_funding_rate, futures_get_account_balance, futures_get_available_markets
     )
     from agents.tools.coinexFeature.order_management import (
         futures_cancel_order, futures_cancel_all_orders,
@@ -421,7 +426,7 @@ def get_available_functions():
         "futures_get_order_book": futures_get_order_book,
         "futures_get_ohlcv": futures_get_ohlcv,
         "futures_get_funding_rate": futures_get_funding_rate,
-        # "futures_get_available_markets": futures_get_available_markets,
+        "futures_get_available_markets": futures_get_available_markets,
         "futures_get_account_balance": futures_get_account_balance,
         
         # Task management
