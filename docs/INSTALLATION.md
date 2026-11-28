@@ -9,8 +9,8 @@
 ## Install
 
 ```bash
-git clone https://github.com/shadownoir/NoirAgent.git
-cd NoirAgent
+git clone https://github.com/shadownoir/noir-agent.git
+cd noir-agent
 python -m venv .venv
 ```
 

@@ -27,7 +27,7 @@ Requires Python 3.10 or newer.
 
 ```bash
 git clone https://github.com/shadownoir/noir-agent.git
-cd NoirAgent
+cd noir-agent
 python -m venv .venv
 .venv/bin/pip install -e .          # Windows: .venv\Scripts\pip install -e .
 
