@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "noir-agent"
+version = "0.1.0"
+description = "An experimental LLM agent orchestration framework."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "ShadowNoir" }]
+keywords = ["llm", "agent", "tool-calling", "orchestration", "flask"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+]
+dependencies = [
+  "flask>=3.0.3,<4",
+  "jsonschema>=4.21,<5",
+  "python-dotenv>=1.0,<2",
+]
+
+[project.optional-dependencies]
+anthropic = ["anthropic>=0.50"]
+dev = ["pytest>=8", "pip-audit>=2.7"]
+
+[project.urls]
+Homepage = "https://github.com/shadownoir/NoirAgent"
+Issues = "https://github.com/shadownoir/NoirAgent/issues"
+
+[project.scripts]
+noir-agent = "noir_agent.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["noir_agent*"]
+
+[tool.setuptools.package-data]
+"noir_agent.web" = ["templates/*.html", "static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q -p no:cacheprovider"

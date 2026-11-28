@@ -1,10 +1,106 @@
-node_modules
-projects
-__pycache__
-uploads
-resources
-agent.log
-watchdog.log
-logs
-cache
-venv
+# ---------------------------------------------------------------------------
+# Secrets and local configuration (never commit real values)
+# ---------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.env
+secrets/
+secrets.*
+credentials*
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+id_rsa*
+id_ed25519*
+*.kdbx
+.netrc
+
+# ---------------------------------------------------------------------------
+# Runtime logs, agent conversation histories, financial/account data
+# ---------------------------------------------------------------------------
+logs/
+*.log
+*_log.json
+*_history.json
+*_conversation*.json
+conversations/
+transcripts/
+runs/
+agent_state/
+cache/
+account*.json
+balances*.json
+orders*.json
+trades*.json
+positions*.json
+portfolio*.json
+exchange_*.json
+*.csv.gz
+
+# ---------------------------------------------------------------------------
+# Local databases and generated runtime state
+# ---------------------------------------------------------------------------
+*.db
+*.sqlite
+*.sqlite3
+instance/
+.cache/
+
+# ---------------------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+ENV/
+build/
+dist/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+.tox/
+.nox/
+.ipynb_checkpoints/
+
+# ---------------------------------------------------------------------------
+# Editors, OS and assistant tooling
+# ---------------------------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini
+.claude/
+CLAUDE.md
+.cursor/
+.windsurf/
+.aider*
+
+# ---------------------------------------------------------------------------
+# Temporary files and local scan reports
+# ---------------------------------------------------------------------------
+tmp/
+temp/
+*.tmp
+*.bak
+*.backup
+*.orig
+.secrets.baseline.local

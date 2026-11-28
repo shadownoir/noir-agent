@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <title>{% block title %}NoirAgent{% endblock %}</title>
+  <link rel="icon" href="{{ url_for('static', filename='logo.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="{{ url_for('index') }}">
+      <img src="{{ url_for('static', filename='logo.svg') }}" alt="" width="28" height="28">
+      <span>Noir<strong>Agent</strong></span>
+      <span class="badge">v{{ version }}</span>
+    </a>
+    <span class="badge badge-warn">Experimental &middot; simulation only</span>
+    {% block header_actions %}{% endblock %}
+  </header>
+  <main class="content">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">
+    NoirAgent is experimental software for demonstrating LLM agent orchestration. It runs on a simulated market with fictional
+    assets and never places real orders. Nothing here is financial advice. &copy; ShadowNoir, MIT License.
+  </footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

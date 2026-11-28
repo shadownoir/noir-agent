@@ -1,5 +1,4 @@
-anthropic==0.50.0
-flask==3.0.3
-ccxt==4.4.88
-python-dotenv==1.0.0
-pandas==2.2.1
+# Runtime dependencies (the optional Anthropic provider is installed separately: pip install anthropic)
+flask>=3.0.3,<4
+jsonschema>=4.21,<5
+python-dotenv>=1.0,<2

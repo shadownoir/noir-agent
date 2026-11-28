@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block header_actions %}
+<form method="post" action="{{ url_for('logout') }}" class="inline">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <button type="submit" class="btn btn-ghost">Sign out</button>
+</form>
+{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Run an agent task</h1>
+  <p class="muted">
+    The agent plans, calls tools (market data, a paper portfolio) and reports back. All data is simulated and every limit is
+    enforced by the software.
+  </p>
+  <form id="run-form" autocomplete="off">
+    <label for="task">Task</label>
+    <textarea id="task" rows="3" maxlength="{{ max_task_chars }}" placeholder="e.g. Scan the simulated market and summarise the biggest mover."></textarea>
+    <div class="chips" id="examples">
+      <button type="button" class="chip" data-task="Scan the simulated market and summarise the biggest mover.">Market scan</button>
+      <button type="button" class="chip" data-task="Analyse the biggest simulated mover and place one small paper order.">Scan + paper order</button>
+    </div>
+    <div class="row">
+      <button type="submit" id="run-btn" class="btn btn-primary">Run</button>
+      <button type="button" id="cancel-btn" class="btn" disabled>Cancel</button>
+      <span id="form-msg" class="muted" role="status"></span>
+    </div>
+  </form>
+</section>
+
+<section class="card" id="status-card">
+  <div class="row spread">
+    <h2>Status</h2>
+    <span id="status" class="status status-idle">idle</span>
+  </div>
+  <dl class="stats">
+    <div><dt>Step</dt><dd id="stat-step">0 / 0</dd></div>
+    <div><dt>Requests</dt><dd id="stat-requests">0</dd></div>
+    <div><dt>Input tokens</dt><dd id="stat-input">0</dd></div>
+    <div><dt>Output tokens</dt><dd id="stat-output">0</dd></div>
+    <div><dt>Cache read / write</dt><dd id="stat-cache">0 / 0</dd></div>
+    <div><dt>Est. cost</dt><dd id="stat-cost">$0.0000</dd></div>
+  </dl>
+  <p id="end-note" class="muted"></p>
+</section>
+
+<section class="card">
+  <h2>Timeline</h2>
+  <ol id="events" class="events" aria-live="polite"></ol>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='app.js') }}" defer></script>{% endblock %}
