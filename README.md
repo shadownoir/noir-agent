@@ -26,7 +26,7 @@ NoirAgent is a small, readable implementation of the pieces every tool-using LLM
 Requires Python 3.10 or newer.
 
 ```bash
-git clone https://github.com/shadownoir/NoirAgent.git
+git clone https://github.com/shadownoir/noir-agent.git
 cd NoirAgent
 python -m venv .venv
 .venv/bin/pip install -e .          # Windows: .venv\Scripts\pip install -e .
